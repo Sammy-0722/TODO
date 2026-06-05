@@ -1,104 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap');
+
+/* ── Dusty Rose Theme ──────────────────────────────────── */
+:root {
+    --bg:         #ede6e8;
+    --paper:      #f6f1f2;
+    --paper-2:    #e8e0e2;
+    --rule:       #d8c8cc;
+    --ink:        #2a1a1e;
+    --ink-light:  #7a5560;
+    --accent:     #8a3a50;
+    --accent-2:   #c07830;
+    --done:       #8a9e7a;
+    --shadow:     rgba(40, 15, 20, 0.12);
+    --hole:       #c8b4b8;
+    --tape:       rgba(215, 185, 190, 0.55);
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-    background-color: #0b0b0b;
-    margin: 0px;
-    padding: 0px;
-    color: rgb(240, 255, 255);
-    
-    
-    
-
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.1rem;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
 }
 
-h1 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* ── Notebook page ────────────────────────────────────── */
+.newlist {
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--paper);
+    background-image: repeating-linear-gradient(
+        transparent 0px,
+        transparent 31px,
+        var(--rule) 32px
+    );
+    border-radius: 1px;
+    box-shadow:
+        2px 2px 0 var(--paper-2),
+        4px 4px 0 var(--hole),
+        0 8px 32px var(--shadow);
+    padding: 48px 52px 60px 76px;
+    border-left: 3px solid var(--accent-2);
+    position: relative;
+    min-height: 80vh;
 }
 
-.btn{
-display: inline-flex;
-    justify-content:flex-start;
-    align-items:center;
-    margin: 0px 2px 2px 41px;
-    background-color:rgb(154, 38, 169);
-    color: black;
-    padding:9px;
-    border-radius: 60%;
-    transition: all 0.7s ease;
-
+/* punch holes */
+.newlist::before {
+    content: '';
+    position: absolute;
+    left: -13px;
+    top: 56px;
+    width: 13px;
+    height: calc(100% - 80px);
+    background-image: radial-gradient(circle at 7px 0, var(--hole) 5px, transparent 6px);
+    background-size: 13px 48px;
+    background-repeat: repeat-y;
 }
 
-.btn:hover{
-    background-color: rgb(147, 91, 150);
-    transform:scale(1.1);
-    color:rgb(80, 79, 79);
-}
-
-.btn img {
-    height: 60px;
-
-}
-
-.heading {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 300;
-}
-
-.icon {
+/* tape */
+.newlist::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 72px;
     height: 20px;
-    width: 20px;
-    color: white;
+    background: var(--tape);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 1px;
 }
 
-.input {
-    width: 80vw;
-    height: 50px;
-    font-size: 28px;
-    background-color: transparent;
-    border: 1px solid white;
-    color: white;
-}
-
-.date {
-    background-color: rgb(154, 38, 169);
-    border: 2px solid black;
-    margin: 0 0 0 12px;
-    padding:14px;
-    border-radius: 60%;
-
-}
-
-.delbimg{
-    height: 40px;
-    width: 40px;
-    padding:5px;
-    background-color: rgb(154, 38, 169);
-    border-radius:60%
-}
-
-.checkbox {
-    transform: scale(1.8);
-    background-color: aquamarine;
-    margin: 10px;
-}
-
-.strike {
-    text-decoration: line-through;
-    opacity: 0.5;
+/* ── Headings ─────────────────────────────────────────── */
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 8px;
+    display: block;
 }
 
 h2 {
-    margin: 40px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 36px 0 10px;
 }
 
-.lidec {
-    background-color: aqua;
+.heading {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    font-style: italic;
 }
 
-.newlist {
-    margin: 20px
+/* ── Input ────────────────────────────────────────────── */
+.input {
+    width: 100%;
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px dashed var(--rule);
+    color: var(--ink);
+    padding: 6px 0;
+    outline: none;
+    transition: border-color 0.2s;
 }
-.pendingdiv h2{
-    /* background-color: red; */
-    /* color:red; */
+.input::placeholder { color: var(--ink-light); opacity: 0.55; font-style: italic; }
+.input:focus { border-bottom-color: var(--accent); }
+
+/* ── Add button ───────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 14px 0 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 6px 20px 8px;
+    border: none;
+    border-radius: 1px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    box-shadow: 2px 2px 0 var(--ink-light);
+    transition: transform 0.12s, box-shadow 0.12s;
 }
+.btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink-light);
+    filter: brightness(0.9);
+}
+.btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink-light); }
+.btn img { height: 16px; }
+
+/* ── Date — calendar stamp ────────────────────────────── */
+.date {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Caveat', cursive;
+    margin-left: 10px;
+    border: 1.5px solid var(--accent);
+    border-radius: 3px;
+    overflow: hidden;
+    vertical-align: middle;
+    flex-shrink: 0;
+    min-width: 44px;
+    line-height: 1;
+    background: var(--paper);
+}
+.date-month {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 4px;
+    font-family: 'Caveat', cursive;
+}
+.date-day {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 2px 6px 4px;
+    text-align: center;
+}
+
+/* ── Delete ───────────────────────────────────────────── */
+.delbimg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    width: 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.25;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+}
+.delbimg:hover { opacity: 1; }
+.delbimg img { height: 16px; width: 16px; }
+
+/* ── Checkbox ─────────────────────────────────────────── */
+.checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--ink-light);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    margin-top: 3px;
+    transition: border-color 0.15s;
+}
+.checkbox:hover { border-color: var(--accent); }
+.checkbox:checked { border-color: var(--done); background: var(--done); }
+.checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px; left: 1px;
+    font-size: 13px;
+    color: white;
+    line-height: 1;
+}
+
+/* ── Task rows ────────────────────────────────────────── */
+li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    list-style: none;
+    color: var(--ink);
+}
+li:last-child { border-bottom: none; }
+
+.strike { text-decoration: line-through; color: var(--ink-light); opacity: 0.5; }
+.icon { height: 18px; width: 18px; color: var(--ink-light); flex-shrink: 0; }
+.lidec { opacity: 0.65; }
+.pendingdiv h2 { color: var(--ink); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
